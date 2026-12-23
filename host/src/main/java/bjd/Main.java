@@ -34,8 +34,15 @@ public final class Main {
 
     public static void main(String[] args) throws Exception {
         if (args.length < 1) {
-            System.err.println("usage: Main <config.json>");
+            System.err.println("usage: Main <config.json> | --check");
             System.exit(2);
+        }
+        if ("--check".equals(args[0])) {
+            PacketManager.Instance.ensureRegistered();
+            new Base12111().onInitialize();
+            new HeypixelProtocolPlugin().initializeEmbedded();
+            System.out.println("BJD_PROXY_CHECK_OK");
+            return;
         }
         JsonNode cfg = new ObjectMapper().readTree(new File(args[0]));
         String userId = cfg.path("userId").asText();
@@ -66,6 +73,11 @@ public final class Main {
 
         LOG.log(System.Logger.Level.INFO, "starting game session: gameId=" + gameId
                 + " version=" + gameVersion + " role=" + roleName);
+        try {
+            InterConn.loginStart(userId, token).join();
+        } catch (Exception e) {
+            LOG.log(System.Logger.Level.WARNING, "interconn login-start failed: " + e);
+        }
         InterConn.gameStart(userId, token, gameId).join();
 
         EntitySocks5 socks = new EntitySocks5();

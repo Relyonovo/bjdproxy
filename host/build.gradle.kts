@@ -18,7 +18,7 @@ tasks.register<Jar>("fatJar") {
     archiveClassifier.set("all")
     archiveVersion.set("")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    manifest { attributes["Main-Class"] = "bjd.Main" }
+    manifest { attributes["Main-Class"] = "bjd.Main"; attributes["Premain-Class"] = "bjd.Agent" }
     from(sourceSets.main.get().output)
     dependsOn(configurations.runtimeClasspath)
     from({
