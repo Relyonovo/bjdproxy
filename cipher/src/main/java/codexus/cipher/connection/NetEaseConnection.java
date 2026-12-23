@@ -56,7 +56,7 @@ public final class NetEaseConnection {
         });
         Thread.ofVirtual().name("codexus-authentication").start(() -> {
             try (client; var localCipher = new LocalGameCipherProvider()) {
-                client.connect(new InetSocketAddress(InetAddress.ofLiteral(authAddress), authPort), 10000);
+                client.connect(new InetSocketAddress(InetAddress.getByName(authAddress), authPort), 10000);
                 client.setSoTimeout(30000);
                 InputStream stream = client.getInputStream();
                 byte[] details = StreamExtensions.readSteamWithInt16(stream).readAllBytes();
